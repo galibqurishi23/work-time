@@ -28,10 +28,10 @@ interface SettingsDialogProps {
 export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
   const [open, setOpen] = useState(false)
   const [formData, setFormData] = useState({
-    hourlyRate: settings.hourlyRate.toString(),
-    taxPercentage: settings.taxPercentage.toString(),
-    breakMinutes: settings.breakMinutes.toString(),
-    breakPaid: settings.breakPaid,
+    hourlyRate: (settings.hourlyRate ?? 25).toString(),
+    taxPercentage: (settings.taxPercentage ?? 20).toString(),
+    breakMinutes: (settings.breakMinutes ?? 30).toString(),
+    breakPaid: settings.breakPaid ?? false,
   })
 
   const handleSubmit = (e: React.FormEvent) => {

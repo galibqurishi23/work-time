@@ -26,9 +26,9 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
     date: new Date().toISOString().split('T')[0],
     startTime: '09:00',
     endTime: '17:00',
-    breakMinutes: defaultSettings.breakMinutes.toString(),
-    hourlyRate: defaultSettings.hourlyRate.toString(),
-    taxPercentage: defaultSettings.taxPercentage.toString(),
+    breakMinutes: (defaultSettings.breakMinutes ?? 30).toString(),
+    hourlyRate: (defaultSettings.hourlyRate ?? 25).toString(),
+    taxPercentage: (defaultSettings.taxPercentage ?? 20).toString(),
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -87,9 +87,9 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
       date: new Date().toISOString().split('T')[0],
       startTime: '09:00',
       endTime: '17:00',
-      breakMinutes: defaultSettings.breakMinutes.toString(),
-      hourlyRate: defaultSettings.hourlyRate.toString(),
-      taxPercentage: defaultSettings.taxPercentage.toString(),
+      breakMinutes: (defaultSettings.breakMinutes ?? 30).toString(),
+      hourlyRate: (defaultSettings.hourlyRate ?? 25).toString(),
+      taxPercentage: (defaultSettings.taxPercentage ?? 20).toString(),
     })
   }
 
