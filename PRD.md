@@ -1,44 +1,51 @@
 # Planning Guide
 
-A mobile-first job time and earnings tracker that helps freelancers and hourly workers log their work sessions, automatically calculate earnings with tax deductions, and view monthly earning reports.
+A mobile-first job time and earnings tracker that helps freelancers and hourly workers log their work sessions, automatically calculate earnings with tax deductions, and view monthly earning reports with configurable default settings.
 
 **Experience Qualities**: 
-1. **Efficient** - Quick job entry with minimal taps, focusing on speed and ease of logging work sessions
-2. **Transparent** - Clear visibility of earnings, hours worked, and tax calculations at all times
+1. **Efficient** - Quick job entry with minimal taps using saved default settings, focusing on speed and ease of logging work sessions
+2. **Transparent** - Clear visibility of earnings, hours worked, and tax calculations at all times with prominent monthly summary
 3. **Reliable** - Persistent data storage that never loses work history, with accurate calculations
 
 **Complexity Level**: Light Application (multiple features with basic state)
-  - Features include job logging, earnings calculation, tax handling, and monthly reporting with persistent storage
+  - Features include job logging, earnings calculation, tax handling, monthly reporting, and settings management with persistent storage
 
 ## Essential Features
 
+### Settings Management
+- **Functionality**: Configure default hourly rate and tax percentage to auto-populate in job entry form
+- **Purpose**: Streamline job entry by reducing repeated data entry for consistent rates
+- **Trigger**: User taps settings icon in header
+- **Progression**: Tap Settings → View current defaults → Modify hourly rate → Modify tax % → Save → Defaults used in future job entries
+- **Success criteria**: Settings persist across sessions and pre-fill job entry form correctly
+
 ### Job Entry Form
-- **Functionality**: Capture date, start time, end time, hourly rate, and tax percentage for each work session
+- **Functionality**: Capture date, start time, end time, hourly rate (defaults from settings), and tax percentage (defaults from settings) for each work session
 - **Purpose**: Enable quick logging of completed work to track earnings
-- **Trigger**: User taps "Add Job" button
-- **Progression**: Tap Add Job → Fill date field → Set start time → Set end time → Enter hourly rate → Enter tax % → Save → Job added to list with calculated earnings
-- **Success criteria**: Job is saved with all data, hours and net earnings are calculated correctly
+- **Trigger**: User taps floating "Add Job" button
+- **Progression**: Tap Add Job → Fill date field → Set start time → Set end time → Verify/adjust hourly rate → Verify/adjust tax % → Save → Job added to list with calculated earnings
+- **Success criteria**: Job is saved with all data, hours and net earnings are calculated correctly, defaults pre-populate form
+
+### Monthly Summary Dashboard
+- **Functionality**: Show current month's total hours worked and net earnings prominently at top of app
+- **Purpose**: Provide immediate visibility of current month performance
+- **Trigger**: Automatically displays current month's data on app load
+- **Progression**: App opens → Shows current month name → Displays hours worked and net earnings for this month → Updates in real-time as jobs added/removed
+- **Success criteria**: Correctly filters to current month only, updates immediately when jobs change
 
 ### Job List View
-- **Functionality**: Display all logged jobs with date, hours worked, gross pay, tax amount, and net pay
-- **Purpose**: Provide quick overview of all work sessions and earnings
-- **Trigger**: Default view on app load
-- **Progression**: App opens → Shows chronological list of jobs → User can see each job's details → Can delete jobs if needed
+- **Functionality**: Display all logged jobs with date, hours worked, rate, and net pay
+- **Purpose**: Provide quick overview of all work sessions
+- **Trigger**: Default view below dashboard
+- **Progression**: Scroll down → Shows chronological list of jobs → User can see each job's compact details → Can delete jobs if needed → Can filter by month
 - **Success criteria**: All jobs display correctly with accurate calculations, sorted by date
 
-### Earnings Dashboard
-- **Functionality**: Show total hours worked, total gross earnings, total tax deducted, and total net earnings
-- **Purpose**: Provide at-a-glance summary of overall earnings
-- **Trigger**: Automatically updates as jobs are added/removed
-- **Progression**: Dashboard displays → Updates in real-time → Shows cumulative totals
-- **Success criteria**: All totals are accurate and update immediately when jobs change
-
-### Monthly Report
-- **Functionality**: Filter and display earnings by selected month
-- **Purpose**: Help users understand their monthly income for budgeting and tax purposes
-- **Trigger**: User selects a month from dropdown
-- **Progression**: Select month → View filtered jobs → See monthly totals → Can switch to different months
-- **Success criteria**: Correctly filters jobs by month and shows accurate monthly totals
+### Monthly Filter
+- **Functionality**: Filter job history by selected month using dropdown
+- **Purpose**: Help users review past months and compare earnings over time
+- **Trigger**: User selects a month from dropdown in job history section
+- **Progression**: Tap month selector → View available months → Select month → See filtered jobs for that month
+- **Success criteria**: Correctly filters jobs by selected month, only shows months with jobs
 
 ## Edge Case Handling
 
@@ -47,86 +54,87 @@ A mobile-first job time and earnings tracker that helps freelancers and hourly w
 - **Overnight shifts**: Jobs spanning midnight - calculate hours correctly across date boundary
 - **Empty states**: No jobs logged - show helpful message encouraging first entry
 - **Zero/negative rates**: Prevent entry of invalid hourly rates or tax percentages
+- **No settings configured**: Provide sensible defaults (hourly rate: $25, tax: 20%)
 
 ## Design Direction
 
-The design should feel professional, trustworthy, and efficient - like a financial tool that takes your earnings seriously. Clean and minimal interface with clear typography for numbers, using a calm color palette that conveys stability and reliability.
+The design should feel modern, mobile-native, and efficient - like a personal finance app that's quick to use daily. Clean mobile-first interface with bold typography for key numbers, using a vibrant color palette that feels energizing and positive about tracking earnings.
 
 ## Color Selection
 
-Complementary (opposite colors) - Using blue for trust/professionalism and warm accents for positive earnings feedback
+Analogous (adjacent colors on the color wheel) - Using purple-to-blue gradient for a modern, energetic feel with green accents for earnings
 
-- **Primary Color**: Deep Blue (oklch(0.45 0.15 250)) - Conveys trust, professionalism, and financial stability
-- **Secondary Colors**: Light Blue-Gray backgrounds (oklch(0.96 0.01 250)) for subtle distinction and hierarchy
-- **Accent Color**: Emerald Green (oklch(0.65 0.15 160)) - Represents earnings, growth, and positive financial outcomes
+- **Primary Color**: Vibrant Purple-Blue (oklch(0.42 0.18 265)) - Conveys modernity, energy, and digital-forward thinking
+- **Secondary Colors**: Light Gray backgrounds (oklch(0.92 0.02 250)) for subtle distinction and breathing room
+- **Accent Color**: Fresh Green (oklch(0.55 0.20 160)) - Represents earnings, growth, and positive outcomes
 - **Foreground/Background Pairings**: 
-  - Background (White #FEFEFE): Dark text (oklch(0.2 0 0)) - Ratio 16.5:1 ✓
-  - Card (Light Blue-Gray oklch(0.96 0.01 250)): Dark text (oklch(0.2 0 0)) - Ratio 15.8:1 ✓
-  - Primary (Deep Blue oklch(0.45 0.15 250)): White text (oklch(0.99 0 0)) - Ratio 7.2:1 ✓
-  - Secondary (Lighter Blue oklch(0.88 0.05 250)): Dark text (oklch(0.2 0 0)) - Ratio 12.1:1 ✓
-  - Accent (Emerald oklch(0.65 0.15 160)): White text (oklch(0.99 0 0)) - Ratio 4.8:1 ✓
-  - Muted (oklch(0.92 0.01 250)): Muted text (oklch(0.5 0 0)) - Ratio 5.2:1 ✓
+  - Background (Very Light Gray oklch(0.98 0.005 250)): Dark text (oklch(0.15 0.01 250)) - Ratio 17.2:1 ✓
+  - Card (White oklch(1 0 0)): Dark text (oklch(0.15 0.01 250)) - Ratio 18.5:1 ✓
+  - Primary (Vibrant Purple oklch(0.42 0.18 265)): White text (oklch(0.99 0 0)) - Ratio 8.1:1 ✓
+  - Secondary (Light Gray oklch(0.92 0.02 250)): Dark text (oklch(0.15 0.01 250)) - Ratio 14.2:1 ✓
+  - Accent (Fresh Green oklch(0.55 0.20 160)): White text (oklch(0.99 0 0)) - Ratio 5.2:1 ✓
+  - Muted (oklch(0.95 0.01 250)): Muted text (oklch(0.48 0.01 250)) - Ratio 6.8:1 ✓
 
 ## Font Selection
 
-Professional sans-serif that ensures numbers are highly legible with clear distinction between similar characters (0 vs O, 1 vs l), using tabular numerals for aligned columns of financial data - Inter font for its excellent number legibility and modern feel
+Modern, geometric sans-serif that ensures numbers are highly legible with tabular numerals for aligned financial data - Inter font for its excellent readability and contemporary mobile feel
 
 - **Typographic Hierarchy**: 
-  - H1 (App Title): Inter SemiBold/24px/tight letter spacing
-  - H2 (Section Headers): Inter Medium/18px/normal spacing
-  - H3 (Card Titles): Inter Medium/16px/normal spacing
+  - H1 (App Title): Inter SemiBold/18px/tight letter spacing
+  - H2 (Section Headers): Inter Medium/12px/uppercase/wide tracking
   - Body (Job Details): Inter Regular/14px/relaxed spacing (1.5)
-  - Financial Figures: Inter SemiBold/16px/tabular numerals for alignment
-  - Small Text (Labels): Inter Regular/12px/uppercase with wider tracking
+  - Financial Figures (Large): Inter Bold/32px/tabular numerals
+  - Financial Figures (Small): Inter SemiBold/14px/tabular numerals
+  - Labels: Inter Regular/10px/uppercase with wider tracking
 
 ## Animations
 
-Subtle and functional animations that provide feedback without slowing down frequent job entry - focusing on micro-interactions that confirm actions and smooth transitions between views
+Minimal and purposeful animations that make the app feel responsive without slowing down frequent use - focus on immediate feedback and smooth state changes
 
-- **Purposeful Meaning**: Quick fade-ins for new jobs added to list, subtle scale on button press for tactile feedback, smooth height transitions when expanding/collapsing monthly reports
-- **Hierarchy of Movement**: Prioritize feedback on save actions and calculations updating, minimal animation on navigation to keep the app feeling fast and responsive
+- **Purposeful Meaning**: Quick fade-ins for new jobs, subtle press feedback on buttons, smooth dialog open/close transitions
+- **Hierarchy of Movement**: Prioritize feedback on save actions, minimal animation elsewhere to maintain speed
 
 ## Component Selection
 
 - **Components**: 
-  - Card (for job entries and summary dashboard)
-  - Input (for hourly rate and tax percentage with number formatting)
-  - Button (for primary "Add Job" action and secondary actions)
-  - Dialog (for job entry form on mobile)
-  - Select (for month filtering in reports)
-  - Separator (to divide sections clearly)
-  - Badge (for displaying job status or calculated values)
-  - Calendar (for date selection with date-fns integration)
+  - Card (for job entries, summary dashboard, and settings)
+  - Input (for all form fields with proper mobile input types)
+  - Button (floating action button for add, icon button for settings)
+  - Dialog (for job entry form and settings on mobile)
+  - Select (for month filtering in job history)
+  - Label (for form field labels)
   
 - **Customizations**: 
-  - Custom job card component with calculated fields
-  - Time picker inputs for start/end times
-  - Currency formatting utility for monetary values
-  - Custom stats cards for dashboard metrics
+  - Compact job card component with grid layout for mobile
+  - Floating circular action button that collapses to icon-only on mobile
+  - Two-column stat cards for prominent dashboard display
+  - Currency and hours formatting utilities
   
 - **States**: 
-  - Buttons: Primary add button with accent color, hover lifts slightly, active state presses down, disabled when form invalid
-  - Inputs: Focus state with blue ring, error state with red border for validation, success checkmark for valid entries
-  - Cards: Subtle hover shadow on job cards, selected state for active month filter
+  - Buttons: Primary floating button with purple, hover lifts slightly, active presses, disabled when form invalid
+  - Inputs: Focus state with purple ring, error state with red border, proper mobile keyboards (number, time, date)
+  - Cards: Subtle shadow with gradient background for depth
   
 - **Icon Selection**: 
   - Plus (for add job action)
-  - Clock (for time-related fields)
+  - Clock (for time-related info)
   - CurrencyDollar (for earnings)
-  - Calendar (for date selection)
+  - Calendar (for month selection)
   - Trash (for delete action)
-  - ChartBar (for reports section)
+  - Gear (for settings)
+  - Briefcase (for app icon)
   
 - **Spacing**: 
-  - Container padding: p-4 (16px) on mobile, p-6 (24px) on larger screens
-  - Card gaps: gap-4 between elements
-  - Section spacing: space-y-6 between major sections
-  - Form field spacing: space-y-4 for related inputs
+  - Container padding: px-4 py-4 (16px) on mobile
+  - Card gaps: gap-3 between elements for mobile compactness
+  - Section spacing: space-y-4 for mobile, space-y-6 for larger screens
+  - Form field spacing: space-y-4 for inputs
   
 - **Mobile**: 
-  - Mobile-first design with single column layout
-  - Bottom-fixed "Add Job" button for thumb accessibility
-  - Full-screen dialog for job entry form on mobile
-  - Stacked stat cards on mobile, grid on tablet+
+  - Mobile-first design with single column throughout
+  - Floating circular "Add Job" button for thumb accessibility (bottom-right)
+  - Full-screen dialog for forms on mobile
+  - 2-column grid for summary stats
   - Touch-friendly minimum 44px tap targets
-  - Collapsible monthly report sections to save screen space
+  - Compact card design to show more jobs on screen
+  - Settings accessible via icon button in header

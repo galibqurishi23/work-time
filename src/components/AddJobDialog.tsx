@@ -13,19 +13,21 @@ import { Plus } from '@phosphor-icons/react'
 import { createJob } from '@/lib/job-utils'
 import { Job } from '@/lib/types'
 import { toast } from 'sonner'
+import { Settings } from './SettingsDialog'
 
 interface AddJobDialogProps {
   onAddJob: (job: Job) => void
+  defaultSettings: Settings
 }
 
-export function AddJobDialog({ onAddJob }: AddJobDialogProps) {
+export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
   const [open, setOpen] = useState(false)
   const [formData, setFormData] = useState({
     date: new Date().toISOString().split('T')[0],
     startTime: '09:00',
     endTime: '17:00',
-    hourlyRate: '',
-    taxPercentage: '',
+    hourlyRate: defaultSettings.hourlyRate.toString(),
+    taxPercentage: defaultSettings.taxPercentage.toString(),
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -75,8 +77,8 @@ export function AddJobDialog({ onAddJob }: AddJobDialogProps) {
       date: new Date().toISOString().split('T')[0],
       startTime: '09:00',
       endTime: '17:00',
-      hourlyRate: '',
-      taxPercentage: '',
+      hourlyRate: defaultSettings.hourlyRate.toString(),
+      taxPercentage: defaultSettings.taxPercentage.toString(),
     })
   }
 
@@ -92,10 +94,10 @@ export function AddJobDialog({ onAddJob }: AddJobDialogProps) {
       <DialogTrigger asChild>
         <Button
           size="lg"
-          className="fixed bottom-6 right-6 h-14 px-6 shadow-lg bg-accent hover:bg-accent/90 text-accent-foreground z-50"
+          className="fixed bottom-6 right-6 h-14 w-14 rounded-full shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground z-50 sm:w-auto sm:px-6"
         >
-          <Plus size={20} weight="bold" className="mr-2" />
-          Add Job
+          <Plus size={24} weight="bold" className="sm:mr-2" />
+          <span className="hidden sm:inline">Add Job</span>
         </Button>
       </DialogTrigger>
       <DialogContent className="sm:max-w-[425px]">
@@ -181,7 +183,7 @@ export function AddJobDialog({ onAddJob }: AddJobDialogProps) {
             <Button
               type="submit"
               disabled={!isFormValid}
-              className="flex-1 bg-accent hover:bg-accent/90 text-accent-foreground"
+              className="flex-1 bg-primary hover:bg-primary/90 text-primary-foreground"
             >
               Save Job
             </Button>
