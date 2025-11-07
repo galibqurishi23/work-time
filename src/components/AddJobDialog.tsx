@@ -26,9 +26,6 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
     date: new Date().toISOString().split('T')[0],
     startTime: '09:00',
     endTime: '17:00',
-    breakMinutes: (defaultSettings.breakMinutes ?? 30).toString(),
-    hourlyRate: (defaultSettings.hourlyRate ?? 25).toString(),
-    taxPercentage: (defaultSettings.taxPercentage ?? 20).toString(),
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -49,34 +46,15 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
       }
     }
 
-    const hourlyRate = parseFloat(formData.hourlyRate)
-    const taxPercentage = parseFloat(formData.taxPercentage)
-    const breakMinutes = parseInt(formData.breakMinutes)
-
-    if (hourlyRate <= 0) {
-      toast.error('Hourly rate must be greater than 0')
-      return
-    }
-
-    if (taxPercentage < 0 || taxPercentage > 100) {
-      toast.error('Tax percentage must be between 0 and 100')
-      return
-    }
-
-    if (breakMinutes < 0) {
-      toast.error('Break duration cannot be negative')
-      return
-    }
-
-    const actualBreakMinutes = defaultSettings.breakPaid ? 0 : breakMinutes
+    const actualBreakMinutes = defaultSettings.breakPaid ? 0 : defaultSettings.breakMinutes
 
     const job = createJob({
       date: formData.date,
       startTime: formData.startTime,
       endTime: formData.endTime,
       breakMinutes: actualBreakMinutes,
-      hourlyRate,
-      taxPercentage,
+      hourlyRate: defaultSettings.hourlyRate,
+      taxPercentage: defaultSettings.taxPercentage,
     })
 
     onAddJob(job)
@@ -87,19 +65,13 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
       date: new Date().toISOString().split('T')[0],
       startTime: '09:00',
       endTime: '17:00',
-      breakMinutes: (defaultSettings.breakMinutes ?? 30).toString(),
-      hourlyRate: (defaultSettings.hourlyRate ?? 25).toString(),
-      taxPercentage: (defaultSettings.taxPercentage ?? 20).toString(),
     })
   }
 
   const isFormValid =
     formData.date &&
     formData.startTime &&
-    formData.endTime &&
-    formData.breakMinutes !== '' &&
-    formData.hourlyRate &&
-    formData.taxPercentage
+    formData.endTime
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -151,22 +123,19 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
             </div>
           </div>
 
-          <div className="space-y-2">
-            <Label htmlFor="break-minutes">
-              Break Duration (minutes) {defaultSettings.breakPaid && <span className="text-xs text-muted-foreground">- Paid</span>}
-            </Label>
-            <Input
-              id="break-minutes"
-              type="number"
-              min="0"
-              placeholder="30"
-              value={formData.breakMinutes}
-              onChange={(e) => setFormData({ ...formData, breakMinutes: e.target.value })}
-              required
-            />
+          <div className="p-3 rounded-lg border border-border bg-muted/30">
+            <p className="text-sm text-muted-foreground">
+              Break: <span className="font-semibold text-foreground">{defaultSettings.breakMinutes} min</span>
+              {defaultSettings.breakPaid ? (
+                <span className="text-accent ml-1">(Paid)</span>
+              ) : (
+                <span className="text-muted-foreground ml-1">(Unpaid)</span>
+              )}
+            </p>
+            <p className="text-xs text-muted-foreground mt-1">
+              Configure break settings in the settings menu
+            </p>
           </div>
-
-
 
           <div className="flex gap-3 pt-4">
             <Button
