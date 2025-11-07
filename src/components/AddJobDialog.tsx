@@ -168,19 +168,6 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="hourly-rate">Hourly Rate (£)</Label>
-              <Input
-                id="hourly-rate"
-                type="number"
-                step="0.01"
-                min="0"
-                placeholder="25.00"
-                value={formData.hourlyRate}
-                onChange={(e) => setFormData({ ...formData, hourlyRate: e.target.value })}
-                required
-              />
-            </div>
-            <div className="space-y-2">
               <Label htmlFor="tax-percentage">Tax (%)</Label>
               <Input
                 id="tax-percentage"
