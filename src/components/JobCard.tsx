@@ -42,7 +42,7 @@ export function JobCard({ job, onDelete }: JobCardProps) {
         <div>
           <p className="text-xs text-muted-foreground mb-1">Rate</p>
           <p className="text-sm font-semibold text-foreground">
-            ${job.hourlyRate}/h
+            £{job.hourlyRate}/h
           </p>
         </div>
         <div>

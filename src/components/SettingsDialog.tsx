@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
+import { Switch } from '@/components/ui/switch'
 import {
   Dialog,
   DialogContent,
@@ -15,6 +16,8 @@ import { toast } from 'sonner'
 export interface Settings {
   hourlyRate: number
   taxPercentage: number
+  breakMinutes: number
+  breakPaid: boolean
 }
 
 interface SettingsDialogProps {
@@ -27,6 +30,8 @@ export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
   const [formData, setFormData] = useState({
     hourlyRate: settings.hourlyRate.toString(),
     taxPercentage: settings.taxPercentage.toString(),
+    breakMinutes: settings.breakMinutes.toString(),
+    breakPaid: settings.breakPaid,
   })
 
   const handleSubmit = (e: React.FormEvent) => {
@@ -34,6 +39,7 @@ export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
 
     const hourlyRate = parseFloat(formData.hourlyRate)
     const taxPercentage = parseFloat(formData.taxPercentage)
+    const breakMinutes = parseInt(formData.breakMinutes)
 
     if (hourlyRate <= 0) {
       toast.error('Hourly rate must be greater than 0')
@@ -45,12 +51,17 @@ export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
       return
     }
 
-    onSave({ hourlyRate, taxPercentage })
+    if (breakMinutes < 0) {
+      toast.error('Break duration cannot be negative')
+      return
+    }
+
+    onSave({ hourlyRate, taxPercentage, breakMinutes, breakPaid: formData.breakPaid })
     setOpen(false)
     toast.success('Settings saved successfully')
   }
 
-  const isFormValid = formData.hourlyRate && formData.taxPercentage
+  const isFormValid = formData.hourlyRate && formData.taxPercentage && formData.breakMinutes !== ''
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -65,7 +76,7 @@ export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-4 mt-4">
           <div className="space-y-2">
-            <Label htmlFor="settings-hourly-rate">Default Hourly Rate ($)</Label>
+            <Label htmlFor="settings-hourly-rate">Default Hourly Rate (£)</Label>
             <Input
               id="settings-hourly-rate"
               type="number"
@@ -92,6 +103,39 @@ export function SettingsDialog({ settings, onSave }: SettingsDialogProps) {
                 setFormData({ ...formData, taxPercentage: e.target.value })
               }
               required
+            />
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="settings-break-minutes">Default Break Duration (minutes)</Label>
+            <Input
+              id="settings-break-minutes"
+              type="number"
+              min="0"
+              placeholder="30"
+              value={formData.breakMinutes}
+              onChange={(e) =>
+                setFormData({ ...formData, breakMinutes: e.target.value })
+              }
+              required
+            />
+          </div>
+
+          <div className="flex items-center justify-between p-4 rounded-lg border border-border bg-muted/30">
+            <div className="space-y-0.5">
+              <Label htmlFor="settings-break-paid" className="text-base cursor-pointer">
+                Paid Break
+              </Label>
+              <p className="text-xs text-muted-foreground">
+                {formData.breakPaid ? 'Break time is paid' : 'Break time is unpaid'}
+              </p>
+            </div>
+            <Switch
+              id="settings-break-paid"
+              checked={formData.breakPaid}
+              onCheckedChange={(checked) =>
+                setFormData({ ...formData, breakPaid: checked })
+              }
             />
           </div>
 

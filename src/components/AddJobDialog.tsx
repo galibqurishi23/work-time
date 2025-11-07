@@ -26,6 +26,7 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
     date: new Date().toISOString().split('T')[0],
     startTime: '09:00',
     endTime: '17:00',
+    breakMinutes: defaultSettings.breakMinutes.toString(),
     hourlyRate: defaultSettings.hourlyRate.toString(),
     taxPercentage: defaultSettings.taxPercentage.toString(),
   })
@@ -50,6 +51,7 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
 
     const hourlyRate = parseFloat(formData.hourlyRate)
     const taxPercentage = parseFloat(formData.taxPercentage)
+    const breakMinutes = parseInt(formData.breakMinutes)
 
     if (hourlyRate <= 0) {
       toast.error('Hourly rate must be greater than 0')
@@ -61,10 +63,18 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
       return
     }
 
+    if (breakMinutes < 0) {
+      toast.error('Break duration cannot be negative')
+      return
+    }
+
+    const actualBreakMinutes = defaultSettings.breakPaid ? 0 : breakMinutes
+
     const job = createJob({
       date: formData.date,
       startTime: formData.startTime,
       endTime: formData.endTime,
+      breakMinutes: actualBreakMinutes,
       hourlyRate,
       taxPercentage,
     })
@@ -77,6 +87,7 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
       date: new Date().toISOString().split('T')[0],
       startTime: '09:00',
       endTime: '17:00',
+      breakMinutes: defaultSettings.breakMinutes.toString(),
       hourlyRate: defaultSettings.hourlyRate.toString(),
       taxPercentage: defaultSettings.taxPercentage.toString(),
     })
@@ -86,6 +97,7 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
     formData.date &&
     formData.startTime &&
     formData.endTime &&
+    formData.breakMinutes !== '' &&
     formData.hourlyRate &&
     formData.taxPercentage
 
@@ -139,9 +151,24 @@ export function AddJobDialog({ onAddJob, defaultSettings }: AddJobDialogProps) {
             </div>
           </div>
 
+          <div className="space-y-2">
+            <Label htmlFor="break-minutes">
+              Break Duration (minutes) {defaultSettings.breakPaid && <span className="text-xs text-muted-foreground">- Paid</span>}
+            </Label>
+            <Input
+              id="break-minutes"
+              type="number"
+              min="0"
+              placeholder="30"
+              value={formData.breakMinutes}
+              onChange={(e) => setFormData({ ...formData, breakMinutes: e.target.value })}
+              required
+            />
+          </div>
+
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label htmlFor="hourly-rate">Hourly Rate ($)</Label>
+              <Label htmlFor="hourly-rate">Hourly Rate (£)</Label>
               <Input
                 id="hourly-rate"
                 type="number"

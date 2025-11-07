@@ -1,6 +1,6 @@
 import { Job, EarningsSummary } from './types'
 
-export function calculateHoursWorked(startTime: string, endTime: string): number {
+export function calculateHoursWorked(startTime: string, endTime: string, breakMinutes: number = 0): number {
   const [startHour, startMin] = startTime.split(':').map(Number)
   const [endHour, endMin] = endTime.split(':').map(Number)
   
@@ -10,7 +10,9 @@ export function calculateHoursWorked(startTime: string, endTime: string): number
     totalMinutes += 24 * 60
   }
   
-  return totalMinutes / 60
+  totalMinutes -= breakMinutes
+  
+  return Math.max(0, totalMinutes / 60)
 }
 
 export function calculateEarnings(
@@ -33,10 +35,11 @@ export function createJob(data: {
   date: string
   startTime: string
   endTime: string
+  breakMinutes: number
   hourlyRate: number
   taxPercentage: number
 }): Job {
-  const hoursWorked = calculateHoursWorked(data.startTime, data.endTime)
+  const hoursWorked = calculateHoursWorked(data.startTime, data.endTime, data.breakMinutes)
   const earnings = calculateEarnings(hoursWorked, data.hourlyRate, data.taxPercentage)
   
   return {
@@ -67,9 +70,9 @@ export function calculateSummary(jobs: Job[]): EarningsSummary {
 }
 
 export function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat('en-US', {
+  return new Intl.NumberFormat('en-GB', {
     style: 'currency',
-    currency: 'USD',
+    currency: 'GBP',
   }).format(amount)
 }
 

@@ -13,18 +13,18 @@ A mobile-first job time and earnings tracker that helps freelancers and hourly w
 ## Essential Features
 
 ### Settings Management
-- **Functionality**: Configure default hourly rate and tax percentage to auto-populate in job entry form
-- **Purpose**: Streamline job entry by reducing repeated data entry for consistent rates
+- **Functionality**: Configure default hourly rate, tax percentage, break duration, and whether breaks are paid or unpaid to auto-populate in job entry form
+- **Purpose**: Streamline job entry by reducing repeated data entry for consistent rates and break patterns
 - **Trigger**: User taps settings icon in header
-- **Progression**: Tap Settings → View current defaults → Modify hourly rate → Modify tax % → Save → Defaults used in future job entries
-- **Success criteria**: Settings persist across sessions and pre-fill job entry form correctly
+- **Progression**: Tap Settings → View current defaults → Modify hourly rate → Modify tax % → Set break duration → Toggle paid/unpaid break → Save → Defaults used in future job entries
+- **Success criteria**: Settings persist across sessions and pre-fill job entry form correctly, break calculations respect paid/unpaid status
 
 ### Job Entry Form
-- **Functionality**: Capture date, start time, end time, hourly rate (defaults from settings), and tax percentage (defaults from settings) for each work session
-- **Purpose**: Enable quick logging of completed work to track earnings
+- **Functionality**: Capture date, start time, end time, break duration (defaults from settings), hourly rate (defaults from settings), and tax percentage (defaults from settings) for each work session
+- **Purpose**: Enable quick logging of completed work to track earnings with accurate break deductions
 - **Trigger**: User taps floating "Add Job" button
-- **Progression**: Tap Add Job → Fill date field → Set start time → Set end time → Verify/adjust hourly rate → Verify/adjust tax % → Save → Job added to list with calculated earnings
-- **Success criteria**: Job is saved with all data, hours and net earnings are calculated correctly, defaults pre-populate form
+- **Progression**: Tap Add Job → Fill date field → Set start time → Set end time → Set break duration → Verify/adjust hourly rate → Verify/adjust tax % → Save → Job added to list with calculated earnings (accounting for paid/unpaid break status)
+- **Success criteria**: Job is saved with all data, hours and net earnings are calculated correctly with break deductions applied when breaks are unpaid, defaults pre-populate form
 
 ### Monthly Summary Dashboard
 - **Functionality**: Show current month's total hours worked and net earnings prominently at top of app
@@ -54,7 +54,9 @@ A mobile-first job time and earnings tracker that helps freelancers and hourly w
 - **Overnight shifts**: Jobs spanning midnight - calculate hours correctly across date boundary
 - **Empty states**: No jobs logged - show helpful message encouraging first entry
 - **Zero/negative rates**: Prevent entry of invalid hourly rates or tax percentages
-- **No settings configured**: Provide sensible defaults (hourly rate: $25, tax: 20%)
+- **No settings configured**: Provide sensible defaults (hourly rate: £25, tax: 20%, break: 30 minutes unpaid)
+- **Break duration**: Prevent negative break durations, handle zero breaks gracefully
+- **Paid breaks**: When breaks are marked as paid, break duration does not reduce worked hours
 
 ## Design Direction
 
@@ -103,6 +105,7 @@ Minimal and purposeful animations that make the app feel responsive without slow
   - Dialog (for job entry form and settings on mobile)
   - Select (for month filtering in job history)
   - Label (for form field labels)
+  - Switch (for paid/unpaid break toggle)
   
 - **Customizations**: 
   - Compact job card component with grid layout for mobile
@@ -118,7 +121,7 @@ Minimal and purposeful animations that make the app feel responsive without slow
 - **Icon Selection**: 
   - Plus (for add job action)
   - Clock (for time-related info)
-  - CurrencyDollar (for earnings)
+  - CurrencyPound (for GBP earnings display)
   - Calendar (for month selection)
   - Trash (for delete action)
   - Gear (for settings)

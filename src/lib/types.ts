@@ -3,6 +3,7 @@ export interface Job {
   date: string
   startTime: string
   endTime: string
+  breakMinutes: number
   hourlyRate: number
   taxPercentage: number
   hoursWorked: number

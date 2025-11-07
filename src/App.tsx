@@ -13,10 +13,17 @@ function App() {
   const [settings, setSettings] = useKV<Settings>('settings', {
     hourlyRate: 25,
     taxPercentage: 20,
+    breakMinutes: 30,
+    breakPaid: false,
   })
 
   const jobsList = jobs ?? []
-  const currentSettings = settings ?? { hourlyRate: 25, taxPercentage: 20 }
+  const currentSettings = settings ?? { 
+    hourlyRate: 25, 
+    taxPercentage: 20,
+    breakMinutes: 30,
+    breakPaid: false,
+  }
 
   const currentMonth = getMonthYear(new Date().toISOString().split('T')[0])
   const currentMonthJobs = jobsList.filter((job) => getMonthYear(job.date) === currentMonth)
